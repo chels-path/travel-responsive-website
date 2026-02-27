@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap demo · restaurant + travel (two-in-one)</title>
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for social icons (optional but nice) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* small custom touches for demonstration */
+        .hero-restaurant {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+            url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200') center/cover no-repeat;
+            height: 70vh;
+            color: white;
+        }
+        .hero-travel {
+            background: linear-gradient(rgba(30,40,60,0.6), rgba(20,30,40,0.7)), 
+            url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200') center/cover no-repeat;
+            height: 80vh;
+            color: white;
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        .footer {
+            background-color: #1d2b36;
+            color: #eceff4;
+        }
+        .footer a {
+            color: #f8c471;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: #f39c12;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: #e3f0ff;
+        }
+        /* spacing */
+        section {
+            scroll-margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ======================== -->
+<!-- RESTAURANT PROJECT (FULL) -->
+<!-- ======================== -->
+<div class="container-fluid p-0 bg-light">
+    <!-- Header / Navbar (restaurant name left, links right) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+        <div class="container">
+            <a class="navbar-brand fs-2 fw-light" href="#">🌿 OLIVA · kitchen</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResto" aria-controls="navbarResto">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResto">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#resto-home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resto-menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resto-about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resto-contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (background image + heading + button) -->
+    <section id="resto-home" class="hero-restaurant d-flex align-items-center justify-content-center text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Savor the Flame</h1>
+            <p class="lead fs-3 mb-4">Wood‑fired perfection · locally sourced</p>
+            <a href="#resto-menu" class="btn btn-warning btn-lg px-5 py-3 fs-4 rounded-pill">Explore menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section (grid with at least 3 items: image, title, description, price) -->
+    <section id="resto-menu" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">today's specials</h2>
+            <div class="row g-4">
+                <!-- item 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" class="card-img-top" alt="Grilled octopus">
+                        <div class="card-body">
+                            <h5 class="card-title">Charred Octopus</h5>
+                            <p class="card-text">Tender octopus, smoked paprika, lemon-herb emulsion, and crispy chickpeas.</p>
+                            <span class="badge bg-warning text-dark fs-6">$19.90</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- item 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" class="card-img-top" alt="mushroom pizza">
+                        <div class="card-body">
+                            <h5 class="card-title">Truffle Mushroom Pizza</h5>
+                            <p class="card-text">Mushroom medley, truffle oil, mozzarella, fresh arugula, and parmesan.</p>
+                            <span class="badge bg-warning text-dark fs-6">$16.50</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- item 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600" class="card-img-top" alt="seabass">
+                        <div class="card-body">
+                            <h5 class="card-title">Mediterranean Sea Bass</h5>
+                            <p class="card-text">Roasted sea bass with olives, capers, cherry tomatoes and saffron broth.</p>
+                            <span class="badge bg-warning text-dark fs-6">$24.90</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- optional extra item? we already have 3, but adding 4th for richness -->
+            <div class="row g-4 mt-2">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow">
+                        <img src="https://images.unsplash.com/photo-1604909052743-94e838986d24?w=600" class="card-img-top" alt="pasta">
+                        <div class="card-body">
+                            <h5 class="card-title">Lobster Ravioli</h5>
+                            <p class="card-text">House-made ravioli, lobster, bisque sauce, chives.</p>
+                            <span class="badge bg-warning text-dark fs-6">$22.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section (two‑column grid: image + text) -->
+    <section id="resto-about" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">our story</h2>
+            <div class="row align-items-center g-5">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" class="img-fluid rounded-4 shadow" alt="restaurant interior">
+                </div>
+                <div class="col-md-6">
+                    <p class="fs-4 fw-light lh-base">Oliva was born from a shared love of open-fire cooking and Mediterranean soul. Every dish celebrates slow fire, local farms, and bold simplicity. Our open kitchen invites you to witness the dance of flames and fresh ingredients.</p>
+                    <p class="fs-5 mt-4"><i class="fas fa-leaf text-success me-2"></i> 100% seasonal · sustainable seafood · house-made pasta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (with form: name, email, message, submit) -->
+    <section id="resto-contact" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">reserve or inquire</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <form class="p-4 border rounded-4 shadow-sm bg-white">
+                        <div class="mb-3">
+                            <label for="restoName" class="form-label">Full name</label>
+                            <input type="text" class="form-control form-control-lg" id="restoName" placeholder="e.g. Jamie Lin">
+                        </div>
+                        <div class="mb-3">
+                            <label for="restoEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control form-control-lg" id="restoEmail" placeholder="name@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="restoMessage" class="form-label">Message / special requests</label>
+                            <textarea class="form-control form-control-lg" id="restoMessage" rows="4" placeholder="how many guests? date? ..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-lg w-100">send message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (copyright + social icons) -->
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p class="mb-2">© 2025 Oliva Kitchen. All rights reserved. —  authentic flavors</p>
+            <div>
+                <a href="#" class="mx-2"><i class="fab fa-facebook fa-xl"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-instagram fa-xl"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-x-twitter fa-xl"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-tripadvisor fa-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- ======================== -->
+<!-- TRAVEL AGENCY PROJECT    -->
+<!-- ======================== -->
+<div class="container-fluid p-0 mt-5 pt-4 border-top border-4 border-warning">
+    <!-- Navbar (agency name left, links right) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary bg-gradient py-3">
+        <div class="container">
+            <a class="navbar-brand fs-2 fw-light" href="#">✈️ WANDERLUST · travel</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTravel" aria-controls="navbarTravel">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTravel">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#travel-home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#travel-contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (background image, heading, subheading, CTA button) -->
+    <section id="travel-home" class="hero-travel d-flex align-items-center justify-content-center text-center">
+        <div class="container">
+            <h1 class="display-2 fw-bold mb-4">Discover the horizon</h1>
+            <p class="lead fs-3 mb-5">Curated adventures · local guides · unforgettable stories</p>
+            <a href="#destinations" class="btn btn-outline-light btn-lg px-5 py-3 fs-4 rounded-pill">explore destinations</a>
+        </div>
+    </section>
+
+    <!-- Destinations Section (grid of at least 3 cards: image, title, description, Learn More) -->
+    <section id="destinations" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">🌍 dream escapes</h2>
+            <div class="row g-4">
+                <!-- card 1 -->
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" class="card-img-top" alt="Iceland">
+                        <div class="card-body">
+                            <h5 class="card-title">Icelandic Highlands</h5>
+                            <p class="card-text">Waterfalls, black sand, volcanic terrain. 5‑day small group tour.</p>
+                            <a href="#" class="btn btn-primary">Learn more →</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- card 2 -->
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600" class="card-img-top" alt="japan">
+                        <div class="card-body">
+                            <h5 class="card-title">Kyoto & the Alps</h5>
+                            <p class="card-text">Temples, traditional ryokan, and alpine hiking in Kamikochi.</p>
+                            <a href="#" class="btn btn-primary">Learn more →</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- card 3 -->
+                <div class="col-md-6 col-xl-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <img src="https://images.unsplash.com/photo-1516481613141-3c9f4c6a6e8c?w=600" class="card-img-top" alt="Patagonia">
+                        <div class="card-body">
+                            <h5 class="card-title">Patagonia wilderness</h5>
+                            <p class="card-text">Torres del Paine, glaciers, and wildlife. Expert guides.</p>
+                            <a href="#" class="btn btn-primary">Learn more →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Section (Bootstrap Accordion with at least 3 items: title, desc, View Details) -->
+    <section id="tours" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">🎒 featured tour packages</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="tourAccordion">
+                        <!-- item 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <strong>🏔️  Patagonia trekker · 8 days</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#tourAccordion">
+                                <div class="accordion-body">
+                                    <p>Highlights: Torres del Paine, Grey Glacier, French Valley. Includes transfers, mountain huts, and certified guide. <br> 
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">View details →</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- item 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <strong>🌸  Japan cherry blossom · 10 days</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#tourAccordion">
+                                <div class="accordion-body">
+                                    <p>Tokyo, Hakone, Takayama, Kyoto. Bullet train, 3 traditional ryokan stays, sake tasting. <br>
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">View details →</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- item 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <strong>❄️  Northern Lights · Lapland · 6 days</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#tourAccordion">
+                                <div class="accordion-body">
+                                    <p>Husky safari, ice hotel, snowmobile, and 4 nights of aurora hunting. Includes thermal suits. <br>
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">View details →</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form (Bootstrap form: name, email, destination of interest, message) -->
+    <section id="travel-contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4">✉️ get travel inspiration</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <form class="border rounded-4 p-4 shadow bg-white">
+                        <div class="mb-3">
+                            <label for="travelName" class="form-label">Your name</label>
+                            <input type="text" class="form-control" id="travelName" placeholder="e.g. Mia Wong">
+                        </div>
+                        <div class="mb-3">
+                            <label for="travelEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="travelEmail" placeholder="name@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="destinationInterest" class="form-label">Destination of interest</label>
+                            <select class="form-select" id="destinationInterest">
+                                <option selected>Choose ...</option>
+                                <option>Patagonia</option>
+                                <option>Japan</option>
+                                <option>Iceland</option>
+                                <option>Lapland</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="travelMessage" class="form-label">Message / questions</label>
+                            <textarea class="form-control" id="travelMessage" rows="3" placeholder="I'd like to know more about..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fs-5">Send inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (copyright + social icons) -->
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p class="mb-2">© 2025 Wanderlust Travel · all rights reserved</p>
+            <div>
+                <a href="#" class="mx-2"><i class="fab fa-facebook fa-xl"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-instagram fa-xl"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-pinterest fa-xl"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-youtube fa-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Bootstrap JS (for navbar toggle, accordion, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- note: both projects are in one HTML, but they are fully independent and meet all requirements -->
+</body>
+</html>
